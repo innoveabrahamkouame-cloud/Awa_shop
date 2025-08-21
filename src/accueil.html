@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nouveautés - Awa Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    
+
+    .custom-navbar {
+  background-color: #e8d6e3 !important;  
+  border-bottom: 1px solid #e6dcd6;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.custom-navbar .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  letter-spacing: 1px;
+  color: #d48c95;  /* Rose subtil chic */
+}
+.navbar-nav .nav-link {
+  color: #2e2e2e;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #b97d6c;
+  
+}
+
+
+.custom-navbar .dropdown-menu {
+  background-color: #fffafa;
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.custom-navbar .dropdown-item {
+  color: #2e2e2e;
+}
+
+.custom-navbar .dropdown-item:hover {
+  background-color: #f5e7e2;
+  color: #b97d6c;
+}
+
+    .product-slide {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 1rem 0;
+      scroll-behavior: smooth;
+    }
+
+    .product-slide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-card {
+      min-width: 250px;
+      flex: 0 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .slide-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .add-to-cart-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .slide-card:hover .add-to-cart-overlay {
+      opacity: 1;
+    }
+
+    .add-to-cart-overlay button {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .add-to-cart-overlay button:hover {
+      background-color: #e056a0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <!-- Bootstrap + FontAwesome requis -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+
+<nav class="navbar navbar-expand-lg navbar-light custom-navbar shadow-sm sticky-top custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary fs-4" href="#">Awa <span class="text-pink">Shop</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <form class="d-flex me-3 search-bar" role="search">
+        <input class="form-control rounded-pill px-3" type="search" placeholder="Rechercher un article..." aria-label="Search">
+        <button class="btn btn-pink rounded-pill ms-2" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+
+      <ul class="navbar-nav align-items-center gap-2">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>Connexion
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Admin</a></li>
+            <li><a class="dropdown-item" href="#">Se connecter</a></li>
+            <li><a class="dropdown-item" href="#">Inscription</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-tshirt me-1"></i>Articles
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="nouveautes.html">Femmes</a></li>
+            <li><a class="dropdown-item" href="#">Hommes</a></li>
+            <li><a class="dropdown-item" href="#">Enfants</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="fas fa-envelope me-1"></i>Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+  <section class="hero text-white text-center d-flex align-items-center justify-content-center">
+    <div class="overlay"></div>
+    <div class="hero-content position-relative z-2">
+      <h1 class="display-4 fw-bold">Bienvenue chez Awa</h1>
+      <p class="lead">La mode qui te ressemble ✨</p>
+      <a href="#nouveautes" class="btn btn-lg btn-pink mt-3">Découvre les nouveautés</a>
+    </div>
+  </section>
+
+  
+  <section id="nouveautes" class="py-5 container">
+    <h2 class="text-center mb-5">Nouveautés</h2>
+    <div class="row g-4">
+      
+      <div class="col-12 col-md-3">
+        <div class="card h-100 shadow-sm product-card">
+          <div class="product-img-wrapper">
+            <img src="https://i.pinimg.com/736x/eb/78/fa/eb78fa6e16af6ef3d64294d019c55537.jpg" class="card-img-top" alt="Robe 1">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Robe Élégante</h5>
+            <p class="card-text">Prix : 15 000 FCFA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="card h-100 shadow-sm product-card">
+          <div class="product-img-wrapper">
+            <img src="https://lsco.scene7.com/is/image/lsco/A57530011-dynamic1-pdp?fmt=jpeg&qlt=70&resMode=bisharp&fit=crop,1&op_usm=0.6,0.6,8&wid=1120&hei=1494" class="card-img-top" alt="Robe 2">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Ensemble homme</h5>
+            <p class="card-text">Prix : 25 000 FCFA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="card h-100 shadow-sm product-card">
+          <div class="product-img-wrapper">
+            <img src="https://i.pinimg.com/736x/1f/96/fc/1f96fc4d040b18fe40381376ec518e11.jpg" class="card-img-top" alt="Robe 3">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Ensemble Chic</h5>
+            <p class="card-text">Prix : 40 000 FCFA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="card h-100 shadow-sm product-card">
+          <div class="product-img-wrapper">
+            <img src="https://static.kiabi.com/images/ensemble-de-sport-de-3-pieces-pour-bebe-garcon-great-goals-great-world-gris-fonce-bwb48_1_frf1.jpg" class="card-img-top" alt="Robe 4">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Look Enfants</h5>
+            <p class="card-text">Prix : 10 000 FCFA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-light py-4 mt-5 border-top">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Awa Boutique © 2025</p>
+      <p class="text-muted small">Fait avec ❤️ pour la mode</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

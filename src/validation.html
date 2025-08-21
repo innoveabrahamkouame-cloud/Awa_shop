@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nouveautés - Awa Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    .custom-navbar {
+      background-color: #e8d6e3 !important;  
+      border-bottom: 1px solid #e6dcd6;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .custom-navbar .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      letter-spacing: 1px;
+      color: #d48c95;
+    }
+
+    .navbar-nav .nav-link {
+      color: #2e2e2e;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #b97d6c;
+    }
+
+    .custom-navbar .dropdown-menu {
+      background-color: #fffafa;
+      border: none;
+      border-radius: 0.5rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .custom-navbar .dropdown-item {
+      color: #2e2e2e;
+    }
+
+    .custom-navbar .dropdown-item:hover {
+      background-color: #f5e7e2;
+      color: #b97d6c;
+    }
+
+    .filter-btn.active {
+      background-color: #d48c95;
+      color: white;
+      border-color: #d48c95;
+    }
+
+    .btn-pink {
+      background-color: #d48c95;
+      color: white;
+      border: none;
+    }
+
+    .btn-pink:hover {
+      background-color: #c37b84;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light custom-navbar shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary fs-4" href="index.html">Awa <span class="text-pink">Shop</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <form class="d-flex me-3 search-bar" role="search">
+        <input class="form-control rounded-pill px-3" type="search" placeholder="Rechercher un article..." aria-label="Search">
+        <button class="btn btn-pink rounded-pill ms-2" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+
+      <ul class="navbar-nav align-items-center gap-2">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>Connexion
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Admin</a></li>
+            <li><a class="dropdown-item" href="#">Se connecter</a></li>
+            <li><a class="dropdown-item" href="#">Inscription</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-tshirt me-1"></i>Articles
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Femmes</a></li>
+            <li><a class="dropdown-item" href="#">Hommes</a></li>
+            <li><a class="dropdown-item" href="#">Enfants</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="fas fa-envelope me-1"></i>Contact</a>
+        </li>
+        <li class="nav-item position-relative">
+          <a class="nav-link" href="commande.html" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">
+              0
+              <span class="visually-hidden">articles dans le panier</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+  <h2 class="mb-4">Valider votre commande</h2>
+  <form id="form-commande" action="traitement_commande.php" method="POST">
+    <div class="mb-3">
+      <label for="id_utilisateur" class="form-label">ID Utilisateur</label>
+      <input type="number" class="form-control" id="id_utilisateur" name="id_utilisateur" required>
+    </div>
+
+    <div id="articles-container" class="mb-3">
+      <!-- Articles injectés par JavaScript -->
+    </div>
+
+    <div class="mb-3">
+      <label for="date_commande" class="form-label">Date de commande</label>
+      <input type="date" class="form-control" id="date_commande" name="date_commande" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="type_transaction" class="form-label">Type de transaction</label>
+      <select id="type_transaction" name="type_transaction" class="form-select" required>
+        <option value="" disabled selected>Choisir un type</option>
+        <option value="orange_money">Orange Money</option>
+        <option value="wave">Wave</option>
+        <option value="paypal">PayPal</option>
+        <option value="livraison">Paiement à la livraison</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="adresse_livraison" class="form-label">Adresse de livraison</label>
+      <textarea class="form-control" id="adresse_livraison" name="adresse_livraison" rows="3" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirmer la commande</button>
+  </form>
+</div>
+
+<script>
+  const panier = JSON.parse(localStorage.getItem('cart')) || [];
+  const container = document.getElementById('articles-container');
+
+  if (panier.length === 0) {
+    container.innerHTML = '<p>Votre panier est vide.</p>';
+  } else {
+    panier.forEach((item, index) => {
+      container.innerHTML += `
+        <div class="border rounded p-3 mb-3">
+          <h5>Article ${index + 1}</h5>
+          <p><strong>Nom :</strong> ${item.title || 'Article'}</p>
+          <p><strong>Catégorie :</strong> ${item.category || 'Non spécifiée'}</p>
+          <p><strong>Prix :</strong> ${item.price ? item.price + ' €' : 'Indisponible'}</p>
+          <div class="mb-3">
+            <label for="quantite_${index}" class="form-label">Quantité</label>
+            <input type="number" class="form-control" id="quantite_${index}" name="quantite[]" value="1" min="1" required>
+          </div>
+          <input type="hidden" name="id_vetement[]" value="${item.id || ''}">
+          <input type="hidden" name="categorie[]" value="${item.category || ''}">
+          <input type="hidden" name="titre[]" value="${item.title || ''}">
+          <input type="hidden" name="prix[]" value="${item.price || 0}">
+           
+        </div>
+      `;
+    });
+  }
+
+  // Remplit la date de commande par défaut
+  document.getElementById('date_commande').value = new Date().toISOString().split('T')[0];
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

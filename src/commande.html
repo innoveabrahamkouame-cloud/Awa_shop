@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nouveautés - Awa Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    
+
+    .custom-navbar {
+  background-color: #e8d6e3 !important;  
+  border-bottom: 1px solid #e6dcd6;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.custom-navbar .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  letter-spacing: 1px;
+  color: #d48c95;  
+}
+.navbar-nav .nav-link {
+  color: #2e2e2e;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #b97d6c;
+  
+}
+
+
+.custom-navbar .dropdown-menu {
+  background-color: #fffafa;
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.custom-navbar .dropdown-item {
+  color: #2e2e2e;
+}
+
+.custom-navbar .dropdown-item:hover {
+  background-color: #f5e7e2;
+  color: #b97d6c;
+}
+
+    .product-slide {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 1rem 0;
+      scroll-behavior: smooth;
+    }
+
+    .product-slide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-card {
+      min-width: 250px;
+      flex: 0 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .slide-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .add-to-cart-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .slide-card:hover .add-to-cart-overlay {
+      opacity: 1;
+    }
+
+    .add-to-cart-overlay button {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .add-to-cart-overlay button:hover {
+      background-color: #e056a0;
+    }
+
+    .filter-btn.active {
+  background-color: #d48c95;
+  color: white;
+  border-color: #d48c95;
+}
+
+  </style>
+</head>
+
+
+<body>
+
+  
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+
+<nav class="navbar navbar-expand-lg navbar-light custom-navbar shadow-sm sticky-top custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary fs-4" href="#">Awa <span class="text-pink">Shop</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <form class="d-flex me-3 search-bar" role="search">
+        <input class="form-control rounded-pill px-3" type="search" placeholder="Rechercher un article..." aria-label="Search">
+        <button class="btn btn-pink rounded-pill ms-2" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+
+      <ul class="navbar-nav align-items-center gap-2">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>Connexion
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Admin</a></li>
+            <li><a class="dropdown-item" href="#">Se connecter</a></li>
+            <li><a class="dropdown-item" href="#">Inscription</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-tshirt me-1"></i>Articles
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Femmes</a></li>
+            <li><a class="dropdown-item" href="#">Hommes</a></li>
+            <li><a class="dropdown-item" href="#">Enfants</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="fas fa-envelope me-1"></i>Contact</a>
+        </li>
+        <li class="nav-item position-relative">
+  <a class="nav-link" href="commande.html" id="cart-icon">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">
+      0
+      <span class="visually-hidden">articles dans le panier</span>
+    </span>
+  </a>
+</li>
+
+      </ul>
+
+      
+    </div>
+  </div>
+</nav>
+
+  <!-- PANIER -->
+  <div class="container my-5">
+    <h2 class="mb-4">🛒 Votre panier</h2>
+    <ul id="liste-panier" class="list-group mb-3"></ul>
+    <p id="total" class="fs-5 fw-bold text-end"></p>
+    <div class="text-end">
+      <button id="valider-commande" class="btn btn-success">Valider la commande</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="position-fixed bottom-0 end-0 m-3 bg-success text-white p-3 rounded shadow" style="display: none;"></div>
+
+  <!-- Scripts -->
+  <script>
+    function afficherToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    function afficherPanier() {
+      const panier = JSON.parse(localStorage.getItem('cart')) || [];
+      const liste = document.getElementById('liste-panier');
+      const totalElem = document.getElementById('total');
+      liste.innerHTML = '';
+
+      if (panier.length === 0) {
+        liste.innerHTML = '<li class="list-group-item">🛍️ Votre panier est vide.</li>';
+        totalElem.textContent = '';
+        return;
+      }
+
+      let total = 0;
+
+      panier.forEach((item, index) => {
+        const nom = item.title || 'Article';
+        const taille = item.size || 'Non spécifiée';
+        const prix = parseFloat(item.price) || 0;
+        const image = item.image || '';
+
+        total += prix;
+
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex align-items-center justify-content-between gap-3';
+        li.innerHTML = `
+          <div class="d-flex align-items-center gap-3">
+            <img src="${image}" alt="${nom}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+            <div>
+              <strong>${nom}</strong><br>
+              Taille : ${taille} <br>
+              Prix : ${prix.toLocaleString()} FCFA
+            </div>
+          </div>
+          <button class="btn btn-outline-danger btn-sm" onclick="supprimerArticle(${index}, this)">
+            <i class="fas fa-times"></i>
+          </button>
+        `;
+        liste.appendChild(li);
+      });
+
+      
+      totalElem.innerHTML = '';
+      let displayedTotal = 0;
+      const step = Math.ceil(total / 30);
+      const animateTotal = setInterval(() => {
+        displayedTotal += step;
+        if (displayedTotal >= total) {
+          displayedTotal = total;
+          clearInterval(animateTotal);
+        }
+        totalElem.innerHTML = `<strong>Total à payer :</strong> ${displayedTotal.toLocaleString()} FCFA`;
+      }, 20);
+    }
+
+    function supprimerArticle(index, btn) {
+      const panier = JSON.parse(localStorage.getItem('cart')) || [];
+      panier.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(panier));
+
+      const li = btn.closest('li');
+      li.classList.add('opacity-0');
+      setTimeout(() => {
+        afficherPanier();
+        afficherToast("Article supprimé du panier !");
+      }, 400);
+    }
+
+    document.getElementById('valider-commande').addEventListener('click', () => {
+      window.location.href = 'validation.html';
+    });
+
+    window.onload = afficherPanier;
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awa Shop - Login</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Playfair Display', serif;
+      background: url('https://i.pinimg.com/originals/9f/98/d7/9f98d7023dc99c9b64b7cc3fdfd93fc0.jpg') center/cover no-repeat;
+      animation: fadeInBody 1s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInBody {
+      to { opacity: 1; }
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .logo img {
+      max-width: 200px;
+      margin-bottom: 30px;
+      animation: zoomIn 1.2s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card h2 {
+      color: #b86b77;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    label {
+      font-weight: 600;
+      color: #5a4747;
+    }
+
+    input.form-control, .btn {
+      transition: all 0.3s ease;
+    }
+
+    input.form-control:focus {
+      box-shadow: 0 0 8px rgba(184, 107, 119, 0.5);
+      border-color: #d48c95;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #d48c95, #e6b2aa);
+      border: none;
+      font-weight: bold;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(to right, #e6b2aa, #d48c95);
+      transform: scale(1.03);
+    }
+
+    .form-check-label {
+      font-size: 0.9rem;
+      color: #5a4747;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content container">
+    <div class="logo text-center">
+      <img src="https://logos.textgiraffe.com/logos/logo-name/Awa-designstyle-pastel-m.png" alt="Awa Shop Logo">
+    </div>
+
+    <div class="card mx-auto">
+      <h2>Se connecter</h2>
+      <form method="POST" action="login_admin.php">
+        <div class="form-group text-left">
+          <label for="email">Adresse Email</label>
+          <input type="email" class="form-control" id="email" name="adresse_mail" placeholder="Entrez votre email" required>
+        </div>
+        <div class="form-group text-left">
+          <label for="password">Mot de passe</label>
+          <input type="password" class="form-control" id="password" name="mot_de_passe" placeholder="Entrez votre mot de passe" required>
+        </div>
+        <div class="form-group form-check text-left">
+          <input type="checkbox" class="form-check-input" id="rememberMe" name="remember">
+          <label class="form-check-label" for="rememberMe">Se souvenir de moi</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Connexion</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
